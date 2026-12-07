@@ -1,6 +1,7 @@
 package dev.dettmer.deltip.logic
 
 import dev.dettmer.deltip.model.CalculationResult
+import dev.dettmer.deltip.model.PercentDirection
 import kotlin.test.Test
 import kotlin.test.assertEquals
 
@@ -26,4 +27,13 @@ class DiscountCalculatorTest {
 
     @Test fun twentyPercentDefault() =
         assertEquals(CalculationResult(50.0, 10.0, 40.0), DiscountCalculator.calculate(50.0, 20.0))
+
+    @Test fun markupAddsPercent() =
+        assertEquals(CalculationResult(100.0, 20.0, 120.0), DiscountCalculator.calculate(100.0, 20.0, PercentDirection.UP))
+
+    @Test fun markupRoundsToTwoDecimals() {
+        val r = DiscountCalculator.calculate(33.33, 7.5, PercentDirection.UP)
+        assertEquals(2.5, r.discount)
+        assertEquals(35.83, r.finalPrice)
+    }
 }

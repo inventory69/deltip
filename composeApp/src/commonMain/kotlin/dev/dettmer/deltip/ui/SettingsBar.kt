@@ -22,9 +22,11 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.flow.drop
 import dev.dettmer.deltip.model.AppMode
+import dev.dettmer.deltip.model.PercentDirection
 import dev.dettmer.deltip.state.AppViewModel
 import deltip.composeapp.generated.resources.Res
 import deltip.composeapp.generated.resources.label_discount_percent
+import deltip.composeapp.generated.resources.label_markup_percent
 import deltip.composeapp.generated.resources.label_symbol
 import org.jetbrains.compose.resources.stringResource
 
@@ -67,10 +69,17 @@ fun SettingsBar(viewModel: AppViewModel) {
                 onValueChange = { raw ->
                     raw.replace(",", ".").toDoubleOrNull()?.let { viewModel.updateDiscountPercent(it) }
                 },
-                label = { Text(stringResource(Res.string.label_discount_percent)) },
+                label = {
+                    Text(
+                        stringResource(
+                            if (settings.percentDirection == PercentDirection.UP) Res.string.label_markup_percent
+                            else Res.string.label_discount_percent,
+                        ),
+                    )
+                },
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
                 singleLine = true,
-                modifier = Modifier.width(90.dp),
+                modifier = Modifier.width(110.dp), // breit genug für "Aufschlag %"
             )
         }
 

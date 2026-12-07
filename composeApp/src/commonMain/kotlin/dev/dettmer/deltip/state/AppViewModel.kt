@@ -8,6 +8,7 @@ import dev.dettmer.deltip.logic.VatCalculator
 import dev.dettmer.deltip.model.AppMode
 import dev.dettmer.deltip.model.AppSettings
 import dev.dettmer.deltip.model.CalculationResult
+import dev.dettmer.deltip.model.PercentDirection
 import dev.dettmer.deltip.model.UpdateInfo
 import dev.dettmer.deltip.model.UpdateState
 import dev.dettmer.deltip.model.VatDirection
@@ -69,6 +70,9 @@ class AppViewModel(
         settingsRepo.update(appSettings.value.copy(vatDirection = next))
     }
 
+    fun updatePercentDirection(d: PercentDirection) =
+        settingsRepo.update(appSettings.value.copy(percentDirection = d))
+
     // ----- Input (shared across modes) -----
     private val _singlePriceInput = MutableStateFlow("")
     val singlePriceInput: StateFlow<String> = _singlePriceInput.asStateFlow()
@@ -82,7 +86,7 @@ class AppViewModel(
         combine(_singlePriceInput, appSettings) { input, settings ->
             if (settings.mode != AppMode.RABATT) return@combine null
             val price = PriceParser.parse(input) ?: return@combine null
-            DiscountCalculator.calculate(price, settings.discountPercent)
+            DiscountCalculator.calculate(price, settings.discountPercent, settings.percentDirection)
         }.stateIn(scope, SharingStarted.Eagerly, null)
 
     // ----- VAT result (direction-aware) -----
@@ -125,7 +129,7 @@ class AppViewModel(
     }
 
     init {
-        // Auto-copy: discount mode → final price
+        // Auto-copy: percent mode (discount or markup) → final price
         combine(singleResult, appSettings) { result, settings -> result to settings }
             .debounce(300)
             .onEach { (result, settings) ->

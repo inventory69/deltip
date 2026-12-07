@@ -20,7 +20,7 @@ Two modes, one field, zero friction.
 
 | Mode | Input | Output | Auto-copied |
 |---|---|---|---|
-| **Rabatt** (default) | gross price | discounted final price | final price |
+| **Prozent** (default) | price | price − discount % or + markup % (toggle) | final price |
 | **MwSt** | gross amount | net + VAT share | VAT amount |
 
 Both modes accept `12,50` and `12.50` interchangeably. Auto-copy fires 300 ms after the last keystroke - no button needed.
@@ -30,12 +30,12 @@ Both modes accept `12,50` and `12.50` interchangeably. Auto-copy fires 300 ms af
 ## Usage
 
 1. App opens - input field is already focused.
-2. Switch mode with the **Rabatt / MwSt** toggle if needed.
+2. Switch mode with the **Prozent / MwSt** toggle if needed.
 3. Type a value, e.g. `49,99`.
 4. Read the result. Shortly after, it lands in your clipboard.
 5. Click the field to clear it and start over.
 
-Settings (discount %, VAT %, currency symbol, Vorne, Autostart) persist across restarts.  
+Settings (percent + direction, VAT %, currency symbol, Vorne, Autostart) persist across restarts.  
 Since v0.2.0: the desktop window remembers its last position.
 
 ---
