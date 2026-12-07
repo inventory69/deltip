@@ -25,6 +25,9 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.input.KeyboardType
@@ -91,13 +94,21 @@ fun SettingsScreen(viewModel: AppViewModel, onBack: () -> Unit) {
 
         Spacer(Modifier.height(8.dp))
 
+        // Wie das Prozentfeld in der SettingsBar: eigener Text, damit leer und "7," beim Tippen möglich sind.
+        var vatText by remember {
+            mutableStateOf(
+                if (settings.vatPercent == settings.vatPercent.toLong().toDouble())
+                    settings.vatPercent.toLong().toString()
+                else
+                    settings.vatPercent.toString(),
+            )
+        }
         OutlinedTextField(
-            value = if (settings.vatPercent == settings.vatPercent.toLong().toDouble())
-                settings.vatPercent.toLong().toString()
-            else
-                settings.vatPercent.toString(),
+            value = vatText,
             onValueChange = { raw ->
-                raw.replace(",", ".").toDoubleOrNull()?.let { viewModel.updateVatPercent(it) }
+                val parsed = raw.replace(",", ".").toDoubleOrNull()
+                if (raw.isEmpty() || parsed != null) vatText = raw
+                parsed?.let { viewModel.updateVatPercent(it) }
             },
             label = { Text(stringResource(Res.string.label_vat_percent)) },
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),

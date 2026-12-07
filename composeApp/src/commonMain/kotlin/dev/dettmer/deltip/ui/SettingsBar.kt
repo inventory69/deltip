@@ -13,7 +13,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.foundation.layout.PaddingValues
@@ -61,13 +63,22 @@ fun SettingsBar(viewModel: AppViewModel) {
     ) {
         // Rabatt mode: show discount % field. MwSt mode: quick 19/7 toggle lives in the screen.
         if (settings.mode == AppMode.RABATT) {
+            // Feld hält seinen Text selbst, damit es leer sein darf und "7," beim Tippen stehen bleibt.
+            // Gespeichert wird nur eine gültige Zahl; leer → letzter gültiger Wert bleibt aktiv.
+            var percentText by remember {
+                mutableStateOf(
+                    if (settings.discountPercent == settings.discountPercent.toLong().toDouble())
+                        settings.discountPercent.toLong().toString()
+                    else
+                        settings.discountPercent.toString(),
+                )
+            }
             OutlinedTextField(
-                value = if (settings.discountPercent == settings.discountPercent.toLong().toDouble())
-                    settings.discountPercent.toLong().toString()
-                else
-                    settings.discountPercent.toString(),
+                value = percentText,
                 onValueChange = { raw ->
-                    raw.replace(",", ".").toDoubleOrNull()?.let { viewModel.updateDiscountPercent(it) }
+                    val parsed = raw.replace(",", ".").toDoubleOrNull()
+                    if (raw.isEmpty() || parsed != null) percentText = raw // Buchstaben etc. ignorieren
+                    parsed?.let { viewModel.updateDiscountPercent(it) }
                 },
                 label = {
                     Text(
