@@ -33,6 +33,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import dev.dettmer.deltip.AppInfo
+import dev.dettmer.deltip.logic.PriceFormatter
 import dev.dettmer.deltip.model.UpdateState
 import dev.dettmer.deltip.platform.supportsAlwaysOnTop
 import dev.dettmer.deltip.platform.supportsAutoUpdate
@@ -95,14 +96,7 @@ fun SettingsScreen(viewModel: AppViewModel, onBack: () -> Unit) {
         Spacer(Modifier.height(8.dp))
 
         // Wie das Prozentfeld in der SettingsBar: eigener Text, damit leer und "7," beim Tippen möglich sind.
-        var vatText by remember {
-            mutableStateOf(
-                if (settings.vatPercent == settings.vatPercent.toLong().toDouble())
-                    settings.vatPercent.toLong().toString()
-                else
-                    settings.vatPercent.toString(),
-            )
-        }
+        var vatText by remember { mutableStateOf(PriceFormatter.formatPercent(settings.vatPercent)) }
         OutlinedTextField(
             value = vatText,
             onValueChange = { raw ->

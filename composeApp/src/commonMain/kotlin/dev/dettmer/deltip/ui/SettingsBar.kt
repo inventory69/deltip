@@ -23,6 +23,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.flow.drop
+import dev.dettmer.deltip.logic.PriceFormatter
 import dev.dettmer.deltip.model.AppMode
 import dev.dettmer.deltip.model.PercentDirection
 import dev.dettmer.deltip.state.AppViewModel
@@ -65,14 +66,7 @@ fun SettingsBar(viewModel: AppViewModel) {
         if (settings.mode == AppMode.RABATT) {
             // Feld hält seinen Text selbst, damit es leer sein darf und "7," beim Tippen stehen bleibt.
             // Gespeichert wird nur eine gültige Zahl; leer → letzter gültiger Wert bleibt aktiv.
-            var percentText by remember {
-                mutableStateOf(
-                    if (settings.discountPercent == settings.discountPercent.toLong().toDouble())
-                        settings.discountPercent.toLong().toString()
-                    else
-                        settings.discountPercent.toString(),
-                )
-            }
+            var percentText by remember { mutableStateOf(PriceFormatter.formatPercent(settings.discountPercent)) }
             OutlinedTextField(
                 value = percentText,
                 onValueChange = { raw ->

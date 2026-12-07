@@ -11,4 +11,6 @@ class PriceFormatterTest {
     @Test fun noTrailingSpaceWhenSymbolEmpty() = assertEquals("11,25", PriceFormatter.format(11.25, ""))
     @Test fun handlesNegative() = assertEquals("-5,00 €", PriceFormatter.format(-5.0, "€"))
     @Test fun roundsCorrectly() = assertEquals("10,57 €", PriceFormatter.format(10.5678, "€"))
+    @Test fun percentWithoutDecimals() = assertEquals("20", PriceFormatter.formatPercent(20.0))
+    @Test fun percentWithComma() = assertEquals("7,5", PriceFormatter.formatPercent(7.5))
 }

@@ -139,10 +139,7 @@ fun SinglePriceScreen(viewModel: AppViewModel) {
                 if (result != null) {
                     Card(Modifier.fillMaxWidth()) {
                         Column(Modifier.padding(16.dp)) {
-                            val percentText = if (settings.discountPercent == settings.discountPercent.toLong().toDouble())
-                                settings.discountPercent.toLong().toString()
-                            else
-                                settings.discountPercent.toString()
+                            val percentText = PriceFormatter.formatPercent(settings.discountPercent)
                             Text(stringResource(Res.string.card_original_price, PriceFormatter.format(result!!.original, settings.currencySymbol)))
                             val amountLabel = if (settings.percentDirection == PercentDirection.UP) Res.string.label_markup else Res.string.label_discount
                             Text(stringResource(amountLabel, percentText, PriceFormatter.format(result!!.discount, settings.currencySymbol)))
@@ -208,10 +205,7 @@ fun SinglePriceScreen(viewModel: AppViewModel) {
                 if (vatResult != null) {
                     Card(Modifier.fillMaxWidth()) {
                         Column(Modifier.padding(16.dp)) {
-                            val percentText = if (settings.vatPercent == settings.vatPercent.toLong().toDouble())
-                                settings.vatPercent.toLong().toString()
-                            else
-                                settings.vatPercent.toString()
+                            val percentText = PriceFormatter.formatPercent(settings.vatPercent)
                             val grossIsCopyTarget = settings.vatDirection == VatDirection.NET_TO_GROSS
                             Text(
                                 stringResource(Res.string.card_gross, PriceFormatter.format(vatResult!!.gross, settings.currencySymbol)),
