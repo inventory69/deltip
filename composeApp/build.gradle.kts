@@ -77,7 +77,7 @@ android {
         applicationId = "dev.dettmer.deltip"
         minSdk = 26
         targetSdk = 35
-        versionCode = 5              // bumped for v0.4.1
+        versionCode = 6              // bumped for v0.5.0
         versionName = appVersion
     }
 
