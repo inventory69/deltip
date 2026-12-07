@@ -164,6 +164,12 @@ jobs:
         with:
           path: site
 
+      # ponytail: Workaround für actions/deploy-pages#451 – ein im selben Job frisch
+      # hochgeladenes Artefakt ist kurz unsichtbar ("No artifacts named github-pages").
+      # Feste Wartezeit statt Retry-Logik; entfernen, sobald das Issue upstream behoben ist.
+      - name: Wait for artifact listing
+        run: sleep 10
+
       - name: Deploy to GitHub Pages
         id: deploy
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
