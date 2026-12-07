@@ -11,4 +11,5 @@ data class AppSettings(
     val vatPercent: Double = 19.0,
     val mode: AppMode = AppMode.RABATT,
     val vatDirection: VatDirection = VatDirection.GROSS_TO_NET,
+    val percentDirection: PercentDirection = PercentDirection.DOWN,
 )

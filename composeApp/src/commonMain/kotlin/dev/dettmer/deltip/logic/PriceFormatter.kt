@@ -18,4 +18,9 @@ object PriceFormatter {
         val number = "${sign}${intPart},${fracPart.toString().padStart(2, '0')}"
         return if (currencySymbol.isEmpty()) number else "$number $currencySymbol"
     }
+
+    /** Prozentwert ohne überflüssige Nachkommastellen, Komma wie bei Preisen: 20.0 → "20", 7.5 → "7,5". */
+    fun formatPercent(value: Double): String =
+        if (value == value.toLong().toDouble()) value.toLong().toString()
+        else value.toString().replace('.', ',')
 }

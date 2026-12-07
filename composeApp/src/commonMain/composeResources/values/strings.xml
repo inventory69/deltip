@@ -13,11 +13,15 @@
     <string name="label_net">Nettobetrag</string>
     <string name="label_copied">Automatisch kopiert ✓</string>
     <string name="label_discount_percent">Rabatt %</string>
+    <string name="label_markup">Aufschlag (%1$s%): %2$s</string>
+    <string name="label_markup_percent">Aufschlag %</string>
+    <string name="label_direction_discount">− Rabatt</string>
+    <string name="label_direction_markup">+ Aufschlag</string>
     <string name="label_vat_percent">MwSt %</string>
     <string name="label_symbol">Symbol</string>
     <string name="label_always_on_top">Vorne</string>
     <string name="label_autostart">Autostart</string>
-    <string name="mode_discount">Rabatt</string>
+    <string name="mode_discount">Prozent</string>
     <string name="mode_vat">MwSt</string>
     <string name="title_settings">Einstellungen</string>
     <string name="button_back">Zurück</string>

@@ -37,6 +37,7 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import dev.dettmer.deltip.logic.PriceFormatter
 import dev.dettmer.deltip.model.AppMode
+import dev.dettmer.deltip.model.PercentDirection
 import dev.dettmer.deltip.model.VatDirection
 import dev.dettmer.deltip.state.AppViewModel
 import deltip.composeapp.generated.resources.Res
@@ -45,7 +46,10 @@ import deltip.composeapp.generated.resources.card_gross
 import deltip.composeapp.generated.resources.card_net
 import deltip.composeapp.generated.resources.card_original_price
 import deltip.composeapp.generated.resources.label_copied
+import deltip.composeapp.generated.resources.label_direction_discount
+import deltip.composeapp.generated.resources.label_direction_markup
 import deltip.composeapp.generated.resources.label_discount
+import deltip.composeapp.generated.resources.label_markup
 import deltip.composeapp.generated.resources.label_gross
 import deltip.composeapp.generated.resources.label_net
 import deltip.composeapp.generated.resources.label_price
@@ -101,6 +105,22 @@ fun SinglePriceScreen(viewModel: AppViewModel) {
     Column {
         when (settings.mode) {
             AppMode.RABATT -> {
+                // Richtung: Rabatt abziehen oder Aufschlag draufrechnen (Prozentwert steht in der SettingsBar)
+                SingleChoiceSegmentedButtonRow(modifier = Modifier.fillMaxWidth()) {
+                    SegmentedButton(
+                        shape = SegmentedButtonDefaults.itemShape(index = 0, count = 2),
+                        selected = settings.percentDirection == PercentDirection.DOWN,
+                        onClick = { viewModel.updatePercentDirection(PercentDirection.DOWN) },
+                    ) { Text(stringResource(Res.string.label_direction_discount)) }
+                    SegmentedButton(
+                        shape = SegmentedButtonDefaults.itemShape(index = 1, count = 2),
+                        selected = settings.percentDirection == PercentDirection.UP,
+                        onClick = { viewModel.updatePercentDirection(PercentDirection.UP) },
+                    ) { Text(stringResource(Res.string.label_direction_markup)) }
+                }
+
+                Spacer(Modifier.height(4.dp))
+
                 OutlinedTextField(
                     value = input,
                     onValueChange = viewModel::updateSinglePrice,
@@ -119,12 +139,10 @@ fun SinglePriceScreen(viewModel: AppViewModel) {
                 if (result != null) {
                     Card(Modifier.fillMaxWidth()) {
                         Column(Modifier.padding(16.dp)) {
-                            val percentText = if (settings.discountPercent == settings.discountPercent.toLong().toDouble())
-                                settings.discountPercent.toLong().toString()
-                            else
-                                settings.discountPercent.toString()
+                            val percentText = PriceFormatter.formatPercent(settings.discountPercent)
                             Text(stringResource(Res.string.card_original_price, PriceFormatter.format(result!!.original, settings.currencySymbol)))
-                            Text(stringResource(Res.string.label_discount, percentText, PriceFormatter.format(result!!.discount, settings.currencySymbol)))
+                            val amountLabel = if (settings.percentDirection == PercentDirection.UP) Res.string.label_markup else Res.string.label_discount
+                            Text(stringResource(amountLabel, percentText, PriceFormatter.format(result!!.discount, settings.currencySymbol)))
                             Text(
                                 stringResource(Res.string.card_final_price, PriceFormatter.format(result!!.finalPrice, settings.currencySymbol)),
                                 fontWeight = FontWeight.Bold,
@@ -187,10 +205,7 @@ fun SinglePriceScreen(viewModel: AppViewModel) {
                 if (vatResult != null) {
                     Card(Modifier.fillMaxWidth()) {
                         Column(Modifier.padding(16.dp)) {
-                            val percentText = if (settings.vatPercent == settings.vatPercent.toLong().toDouble())
-                                settings.vatPercent.toLong().toString()
-                            else
-                                settings.vatPercent.toString()
+                            val percentText = PriceFormatter.formatPercent(settings.vatPercent)
                             val grossIsCopyTarget = settings.vatDirection == VatDirection.NET_TO_GROSS
                             Text(
                                 stringResource(Res.string.card_gross, PriceFormatter.format(vatResult!!.gross, settings.currencySymbol)),

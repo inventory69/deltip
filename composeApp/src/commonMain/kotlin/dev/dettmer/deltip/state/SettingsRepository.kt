@@ -3,6 +3,7 @@ package dev.dettmer.deltip.state
 import com.russhwolf.settings.Settings
 import dev.dettmer.deltip.model.AppMode
 import dev.dettmer.deltip.model.AppSettings
+import dev.dettmer.deltip.model.PercentDirection
 import dev.dettmer.deltip.model.VatDirection
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -22,6 +23,7 @@ class SettingsRepository(private val settings: Settings = Settings()) {
         settings.putDouble("vatPercent", newSettings.vatPercent)
         settings.putString("mode", newSettings.mode.name)
         settings.putString("vatDirection", newSettings.vatDirection.name)
+        settings.putString("percentDirection", newSettings.percentDirection.name)
         _state.value = newSettings
     }
 
@@ -39,5 +41,8 @@ class SettingsRepository(private val settings: Settings = Settings()) {
         vatDirection = runCatching {
             VatDirection.valueOf(settings.getString("vatDirection", VatDirection.GROSS_TO_NET.name))
         }.getOrDefault(VatDirection.GROSS_TO_NET),
+        percentDirection = runCatching {
+            PercentDirection.valueOf(settings.getString("percentDirection", PercentDirection.DOWN.name))
+        }.getOrDefault(PercentDirection.DOWN),
     )
 }
